@@ -1,0 +1,31 @@
+{
+  "id": "bnss-2023-s173-1-zero-fir-efir",
+  "title": "BNSS s. 173(1) — Zero FIR & e-FIR 3-Day Signing Rule (Gate 1 Starter)",
+  "authority_type": "binding_statute",
+  "verification_status": "pending_human_review",
+  "lean_status": "lean_checked",
+  "lean_theorems": [
+    "KeralaPoliceManual.zero_fir_ignores_station_area",
+    "KeralaPoliceManual.efir_requires_signature_within_three_days",
+    "KeralaPoliceManual.late_efir_not_taken_on_record"
+  ],
+  "last_verified_date": "2026-12-18",
+  "disclaimer": "Educational open-source summary only — NOT legal advice. Verify against authoritative Gazette text and Issue #2 human legal review.",
+  "source_citations": [
+    {
+      "statute": "BNSS, 2023",
+      "section": "173(1)(i)-(ii)",
+      "authority_type": "binding_statute"
+    }
+  ],
+  "translations": {
+    "en": {
+      "status": "pending_human_review",
+      "summary": "Information relating to a cognizable offence may be given irrespective of the area where the offence occurred (Zero FIR), orally or by electronic communication. Electronic information is taken on record on being signed by the person giving it within three days."
+    },
+    "ml": {
+      "status": "draft_machine_unreviewed",
+      "summary": "അറിവ് നൽകാവുന്ന (കോഗ്നിസബിൾ) കുറ്റകൃത്യം നടന്ന സ്ഥലം പരിഗണിക്കാതെ തന്നെ (സീറോ എഫ്.ഐ.ആർ) വാക്കാലോ ഇലക്ട്രോണിക് മാധ്യമത്തിലൂടെയോ വിവരം നൽകാം. ഇലക്ട്രോണിക് വിവരം മൂന്ന് ദിവസത്തിനുള്ളിൽ നൽകുന്നയാൾ ഒപ്പിട്ടാൽ രേഖപ്പെടുത്തുന്നതാണ്. (മനുഷ്യ അവലോകനം ആവശ്യമാണ്.)"
+    }
+  }
+}
