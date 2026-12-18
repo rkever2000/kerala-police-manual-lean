@@ -28,3 +28,9 @@ def main : IO Unit := do
   IO.println s!"Citation-clean procedural orders: {cleanProceduralOrders.length}"
   for c in cleanProceduralOrders do
     IO.println s!"  [{c.format}]"
+  let sampleEfir : FirSubmission := {
+    isCognizable := true, withinStationArea := false, mode := .electronic,
+    signedByInformant := true, daysElapsedBeforeSign := 3
+  }
+  IO.println "Gate 1 (pending_human_review): BNSS s. 173(1) Zero FIR & e-FIR 3-day check"
+  IO.println s!"  Sample out-of-area e-FIR signed on day 3 -> eligible={zeroFirEligible sampleEfir}, takenOnRecord={efirTakenOnRecord sampleEfir}"

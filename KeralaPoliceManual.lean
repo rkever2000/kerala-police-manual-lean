@@ -367,4 +367,69 @@ theorem over_24h_requires_magistrate (c : CustodyRecord)
   | inl hLe   => omega
   | inr hAuth => exact hAuth
 
+/-! ## 6. Gate 1 Starter Rule: BNSS s. 173(1) Zero FIR & e-FIR 3-Day Gate
+    Status: `pending_human_review` (see GitHub Issue #2).
+    Educational model only — NOT legal advice.
+    Based on public BNSS, 2023 s. 173(1)(i)-(ii) (replaced CrPC 1973 s. 154). -/
+
+inductive InformationMode where
+  | oral       -- BNSS s. 173(1)(i)
+  | electronic -- BNSS s. 173(1)(ii)
+  deriving DecidableEq, Repr, BEq
+
+structure FirSubmission where
+  isCognizable          : Bool
+  withinStationArea     : Bool
+  mode                  : InformationMode
+  signedByInformant     : Bool
+  daysElapsedBeforeSign : Nat
+  deriving DecidableEq, Repr, BEq
+
+/-- Under BNSS s. 173(1), cognizable-offence information is accepted
+    "irrespective of the area where the offence is committed" (Zero FIR). -/
+def zeroFirEligible (f : FirSubmission) : Bool :=
+  f.isCognizable
+
+/-- Under BNSS s. 173(1)(ii), electronic information is taken on record on being
+    signed by the person giving it within 3 days. -/
+def efirTakenOnRecord (f : FirSubmission) : Bool :=
+  match f.mode with
+  | .oral       => f.isCognizable && f.signedByInformant
+  | .electronic => f.isCognizable && f.signedByInformant && decide (f.daysElapsedBeforeSign ≤ 3)
+
+example : zeroFirEligible
+    { isCognizable := true, withinStationArea := false, mode := .electronic,
+      signedByInformant := false, daysElapsedBeforeSign := 0 } = true := by decide
+
+example : efirTakenOnRecord
+    { isCognizable := true, withinStationArea := false, mode := .electronic,
+      signedByInformant := true, daysElapsedBeforeSign := 3 } = true := by decide
+
+example : efirTakenOnRecord
+    { isCognizable := true, withinStationArea := false, mode := .electronic,
+      signedByInformant := true, daysElapsedBeforeSign := 4 } = false := by decide
+
+theorem zero_fir_ignores_station_area (f : FirSubmission) (areaFlag : Bool) :
+    zeroFirEligible { f with withinStationArea := areaFlag } = zeroFirEligible f := by
+  cases f
+  rfl
+
+theorem efir_requires_signature_within_three_days (f : FirSubmission)
+    (hMode : f.mode = .electronic)
+    (hRec  : efirTakenOnRecord f = true) :
+    f.signedByInformant = true ∧ f.daysElapsedBeforeSign ≤ 3 := by
+  unfold efirTakenOnRecord at hRec
+  rw [hMode] at hRec
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hRec
+  exact ⟨hRec.1.2, hRec.2⟩
+
+theorem late_efir_not_taken_on_record (f : FirSubmission)
+    (hMode : f.mode = .electronic)
+    (hLate : 3 < f.daysElapsedBeforeSign) :
+    efirTakenOnRecord f = false := by
+  unfold efirTakenOnRecord
+  rw [hMode]
+  simp only [Bool.and_eq_false_iff, decide_eq_false_iff_not]
+  exact Or.inr (by omega)
+
 end KeralaPoliceManual
