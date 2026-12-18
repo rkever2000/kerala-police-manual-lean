@@ -1,0 +1,9 @@
+.lake/
+build/
+*.pdf
+*.PDF
+raw-scans/
+tmp/
+.DS_Store
+.env
+__pycache__/

@@ -1,0 +1,30 @@
+import KeralaPoliceManual
+
+open KeralaPoliceManual
+
+private def formatStatus : CitationStatus → String
+  | .mappedReplacement newRef note   => s!"-> {newRef.format} ({note})"
+  | .omittedWithNearest nearest note => s!"-> OMITTED; nearest {nearest.format} ({note})"
+  | .repealedUnmapped note           => s!"-> REPEALED (no direct replacement: {note})"
+
+def main : IO Unit := do
+  IO.println "=== Kerala Police Manual (Synthetic Starter) Audit ==="
+  IO.println s!"Orders scanned: {sampleOrders.length}"
+  IO.println s!"Stale citations: {allStaleCitations.length}"
+  for f in allStaleCitations do
+    let status := match f.replacement with
+      | some s => formatStatus s
+      | none   => "-> UNMAPPED (add to repealMap)"
+    IO.println s!"  [{f.orderId.format}] {f.cited.format} {status}"
+  IO.println s!"Broken internal refs: {brokenInternalRefs.length}"
+  for b in brokenInternalRefs do
+    IO.println s!"  [{b.fromOrder.format}] -> missing {b.missing.format}"
+  IO.println s!"Undefined terms: {undefinedTerms.length}"
+  for u in undefinedTerms do
+    IO.println s!"  [{u.orderId.format}] undefined term '{u.term}'"
+  IO.println s!"Open-textured (discretion-tagged) orders: {discretionOrders.length}"
+  for d in discretionOrders do
+    IO.println s!"  [{d.format}] requires human legal review"
+  IO.println s!"Citation-clean procedural orders: {cleanProceduralOrders.length}"
+  for c in cleanProceduralOrders do
+    IO.println s!"  [{c.format}]"

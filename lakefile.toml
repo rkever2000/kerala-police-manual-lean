@@ -1,0 +1,10 @@
+name = "kerala-police-manual-lean"
+version = "0.1.0"
+defaultTargets = ["KeralaPoliceManual", "kpm-audit"]
+
+[[lean_lib]]
+name = "KeralaPoliceManual"
+
+[[lean_exe]]
+name = "kpm-audit"
+root = "Main"
