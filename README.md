@@ -1,5 +1,7 @@
 # Kerala Police Manual — Lean 4 Audit Seed
 
+[![CI](https://github.com/rkever2000/kerala-police-manual-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/rkever2000/kerala-police-manual-lean/actions/workflows/ci.yml)
+
 > **Seed prototype — looking for Kerala-based legal reviewers, Malayalam contributors, and co-maintainers.**
 > This repository was started remotely as an open, minimal seed project to invite collaboration. It is **not** a finished legal guide or authoritative database.
 
@@ -20,7 +22,11 @@
 - Broken internal cross-references between orders.
 - Undefined glossary terms.
 - Tagging of open-textured orders that require human legal judgment.
-- A sample universal procedural theorem (`over_24h_requires_magistrate` — conceptual 24-hour custody gate modeled on BNSS s. 187).
+- A sample universal procedural theorem (`over_24h_requires_magistrate` — 24-hour custody gate modeled on BNSS s. 58 & s. 187).
+- Gate 1 starter models (all tagged `pending_human_review` — see [Issue #2](https://github.com/rkever2000/kerala-police-manual-lean/issues/2)):
+  - **BNSS s. 173(1)** — Zero FIR (area independence) & e-FIR 3-day signing gate.
+  - **BNSS s. 35(3)/(5)** — notice of appearance & protection upon compliance.
+  - **BNSS s. 173(3)** — preliminary inquiry (3 to <7 years, prior DySP-or-above approval, 14-day limit).
 
 **Requires human legal review:**
 - Interpreting open-textured standards (proportionality, public order, "reasonable").
