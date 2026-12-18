@@ -1,0 +1,30 @@
+{
+  "id": "bnss-2023-s173-3-prelim-inquiry",
+  "title": "BNSS s. 173(3) — Preliminary Inquiry Gate (Gate 1 Starter)",
+  "authority_type": "binding_statute",
+  "verification_status": "pending_human_review",
+  "lean_status": "lean_checked",
+  "lean_theorems": [
+    "KeralaPoliceManual.prelim_inquiry_requires_dysp_and_14d",
+    "KeralaPoliceManual.prelim_inquiry_punishment_bounds"
+  ],
+  "last_verified_date": "2026-12-18",
+  "disclaimer": "Educational open-source summary only — NOT legal advice. Verify against authoritative Gazette text and Issue #2 human legal review.",
+  "source_citations": [
+    {
+      "statute": "BNSS, 2023",
+      "section": "173(3)",
+      "authority_type": "binding_statute"
+    }
+  ],
+  "translations": {
+    "en": {
+      "status": "pending_human_review",
+      "summary": "For a cognizable offence punishable with imprisonment of 3 years or more but less than 7 years, the officer in charge may, with prior permission from an officer not below the rank of Deputy Superintendent of Police (DySP), conduct a preliminary inquiry within 14 days to ascertain whether a prima facie case exists."
+    },
+    "ml": {
+      "status": "draft_machine_unreviewed",
+      "summary": "3 വർഷം മുതൽ 7 വർഷത്തിൽ താഴെ വരെ തടവ് ശിക്ഷ ലഭിക്കാവുന്ന കോഗ്നിസബിൾ കുറ്റകൃത്യങ്ങളിൽ, ഡെപ്യൂട്ടി പോലീസ് സൂപ്രണ്ടിൽ (DySP) കുറയാത്ത റാങ്കിലുള്ള ഉദ്യോഗസ്ഥന്റെ മുൻകൂർ അനുമതിയോടെ 14 ദിവസത്തിനുള്ളിൽ പ്രാഥമിക അന്വേഷണം നടത്താം. (മനുഷ്യ അവലോകനം ആവശ്യമാണ്.)"
+    }
+  }
+}

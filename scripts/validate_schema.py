@@ -2,12 +2,27 @@
 """Validate bilingual rule JSON files in data/ with zero external dependencies."""
 
 from pathlib import Path
+import importlib.util
 import json
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
+
+
+def load_checked_theorems() -> set[str]:
+    """Load the verified THEOREMS list from scripts/check_axioms.py."""
+    path = ROOT / "scripts" / "check_axioms.py"
+    spec = importlib.util.spec_from_file_location("check_axioms", path)
+    if spec is None or spec.loader is None:
+        return set()
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return set(getattr(mod, "THEOREMS", []))
+
+
+CHECKED_THEOREMS = load_checked_theorems()
 
 REQUIRED_KEYS = {
     "id",
@@ -102,6 +117,18 @@ def validate_file(path: Path) -> list[str]:
             for key in ("status", "summary"):
                 if not isinstance(entry.get(key), str) or not entry[key].strip():
                     errors.append(f"{rel}: translations.{lang}.{key} must be non-empty")
+
+    if "lean_theorems" in data:
+        theorems = data["lean_theorems"]
+        if not isinstance(theorems, list) or not theorems:
+            errors.append(f"{rel}: lean_theorems must be a non-empty list when present")
+        else:
+            for thm in theorems:
+                if not isinstance(thm, str) or thm not in CHECKED_THEOREMS:
+                    errors.append(
+                        f"{rel}: lean_theorems entry '{thm}' is not registered in "
+                        "scripts/check_axioms.py"
+                    )
 
     return errors
 
