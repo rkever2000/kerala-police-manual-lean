@@ -34,3 +34,13 @@ def main : IO Unit := do
   }
   IO.println "Gate 1 (pending_human_review): BNSS s. 173(1) Zero FIR & e-FIR 3-day check"
   IO.println s!"  Sample out-of-area e-FIR signed on day 3 -> eligible={zeroFirEligible sampleEfir}, takenOnRecord={efirTakenOnRecord sampleEfir}"
+  let sampleNotice : NoticeCase := {
+    arrestRequiredUnder35_1 := false, noticeIssued := true,
+    personComplies := true, writtenReasonsRecorded := false
+  }
+  IO.println s!"  BNSS s. 35(3)/(5) compliant notice -> mandatory={noticeMandatory sampleNotice}, arrestPermitted={arrestPermittedUnder35_5 sampleNotice}"
+  let samplePrelim : PreliminaryInquiryRecord := {
+    isCognizable := true, maxPunishmentYears := 5,
+    hasPriorDyspApproval := true, daysTaken := 14
+  }
+  IO.println s!"  BNSS s. 173(3) 5y prelim inquiry (DySP ok, day 14) -> valid={preliminaryInquiryValid samplePrelim}"

@@ -24,6 +24,9 @@ THEOREMS = [
     "KeralaPoliceManual.zero_fir_ignores_station_area",
     "KeralaPoliceManual.efir_requires_signature_within_three_days",
     "KeralaPoliceManual.late_efir_not_taken_on_record",
+    "KeralaPoliceManual.compliant_person_protected_without_reasons",
+    "KeralaPoliceManual.prelim_inquiry_requires_dysp_and_14d",
+    "KeralaPoliceManual.prelim_inquiry_punishment_bounds",
 ]
 
 FORBIDDEN_AXIOMS = {"sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"}

@@ -331,7 +331,10 @@ theorem exact_discretion_orders :
 theorem exact_clean_procedural_orders :
     cleanProceduralOrders = [{ volume := 4, orderNo := 12 }] := by decide
 
-/-! ## 5. Sample Rigid Procedural Rule (24-Hour Custody Gate, BNSS s. 187 concept) -/
+/-! ## 5. Sample Rigid Procedural Rule (24-Hour Custody Gate, BNSS s. 58 & s. 187)
+    Note: BNSS s. 58 (formerly CrPC s. 57, Art. 22(2)) sets the 24-hour limit
+    exclusive of necessary journey time from place of arrest to the Magistrate's
+    Court (whether having jurisdiction or not), absent a s. 187 special order. -/
 
 structure CustodyRecord where
   hoursSinceArrest     : Nat
@@ -431,5 +434,82 @@ theorem late_efir_not_taken_on_record (f : FirSubmission)
   rw [hMode]
   simp only [Bool.and_eq_false_iff, decide_eq_false_iff_not]
   exact Or.inr (by omega)
+
+/-! ## 7. Gate 1 Starter Rules: BNSS s. 35(3)/(5) & s. 173(3)
+    Status: `pending_human_review` (see GitHub Issue #2).
+    Educational models only — NOT legal advice. -/
+
+/-- BNSS s. 35(3) & s. 35(5): notice of appearance and protection upon compliance. -/
+structure NoticeCase where
+  arrestRequiredUnder35_1 : Bool
+  noticeIssued            : Bool
+  personComplies          : Bool
+  writtenReasonsRecorded  : Bool
+  deriving DecidableEq, Repr, BEq
+
+def noticeMandatory (n : NoticeCase) : Bool :=
+  !n.arrestRequiredUnder35_1
+
+def arrestPermittedUnder35_5 (n : NoticeCase) : Bool :=
+  n.arrestRequiredUnder35_1 || !n.personComplies || n.writtenReasonsRecorded
+
+example : noticeMandatory
+    { arrestRequiredUnder35_1 := false, noticeIssued := true,
+      personComplies := true, writtenReasonsRecorded := false } = true := by decide
+
+example : arrestPermittedUnder35_5
+    { arrestRequiredUnder35_1 := false, noticeIssued := true,
+      personComplies := true, writtenReasonsRecorded := false } = false := by decide
+
+theorem compliant_person_protected_without_reasons (n : NoticeCase)
+    (hNoReq   : n.arrestRequiredUnder35_1 = false)
+    (hComply  : n.personComplies = true)
+    (hNoWrite : n.writtenReasonsRecorded = false) :
+    arrestPermittedUnder35_5 n = false := by
+  unfold arrestPermittedUnder35_5
+  rw [hNoReq, hComply, hNoWrite]
+  rfl
+
+/-- BNSS s. 173(3): preliminary inquiry for cognizable offences punishable
+    for 3 years or more but less than 7 years, with prior permission of an
+    officer not below the rank of DySP, within 14 days. -/
+structure PreliminaryInquiryRecord where
+  isCognizable         : Bool
+  maxPunishmentYears   : Nat
+  hasPriorDyspApproval : Bool
+  daysTaken            : Nat
+  deriving DecidableEq, Repr, BEq
+
+def preliminaryInquiryEligible (p : PreliminaryInquiryRecord) : Bool :=
+  p.isCognizable && decide (3 ≤ p.maxPunishmentYears) && decide (p.maxPunishmentYears < 7)
+
+def preliminaryInquiryValid (p : PreliminaryInquiryRecord) : Bool :=
+  preliminaryInquiryEligible p && p.hasPriorDyspApproval && decide (p.daysTaken ≤ 14)
+
+example : preliminaryInquiryValid
+    { isCognizable := true, maxPunishmentYears := 5,
+      hasPriorDyspApproval := true, daysTaken := 14 } = true := by decide
+
+example : preliminaryInquiryValid
+    { isCognizable := true, maxPunishmentYears := 5,
+      hasPriorDyspApproval := false, daysTaken := 7 } = false := by decide
+
+example : preliminaryInquiryValid
+    { isCognizable := true, maxPunishmentYears := 5,
+      hasPriorDyspApproval := true, daysTaken := 15 } = false := by decide
+
+theorem prelim_inquiry_requires_dysp_and_14d (p : PreliminaryInquiryRecord)
+    (hValid : preliminaryInquiryValid p = true) :
+    p.hasPriorDyspApproval = true ∧ p.daysTaken ≤ 14 := by
+  unfold preliminaryInquiryValid at hValid
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hValid
+  exact ⟨hValid.1.2, hValid.2⟩
+
+theorem prelim_inquiry_punishment_bounds (p : PreliminaryInquiryRecord)
+    (hValid : preliminaryInquiryValid p = true) :
+    3 ≤ p.maxPunishmentYears ∧ p.maxPunishmentYears < 7 := by
+  unfold preliminaryInquiryValid preliminaryInquiryEligible at hValid
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hValid
+  exact ⟨hValid.1.1.1.2, hValid.1.1.2⟩
 
 end KeralaPoliceManual
